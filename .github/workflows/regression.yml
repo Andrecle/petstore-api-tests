@@ -74,15 +74,6 @@ jobs:
           allure_history: allure-history
           keep_reports: 20
 
-      # Сохраняем историю отчётов
-      - name: Save Allure history
-        if: always()
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_branch: gh-pages
-          publish_dir: allure-history
-
       # Загружаем отчёт для GitHub Pages
       - name: Upload Pages artifact
         if: always()
