@@ -217,7 +217,7 @@ class TestPet:
     def test_create_pet_with_invalid_id(self,pet_client: PetClient):
         """
         PET_009
-        Проверка создания питомца с некорректным id
+        Проверка создания питомца с буквенным id
         """
         request = PetCreateRequestSchema(id="abc")
         response = pet_client.create_pet_api(request)
@@ -426,10 +426,10 @@ class TestPet:
     @allure.severity(Severity.NORMAL)
     @allure.tag(AllureTag.FUNCTIONAL, AllureTag.NEGATIVE, AllureTag.REGRESSION, AllureTag.UPDATE_ENTITY)
     @allure.story(AllureStory.UPDATE_ENTITY)
-    def test_update_pet_status_valid(self,pet_client: PetClient,function_pet: PetCreateRequestSchema):
+    def test_update_pet_status_not_valid(self,pet_client: PetClient,function_pet: PetCreateRequestSchema):
         """
         PET-016
-        Обновление статуса существующего питомца.
+        Обновление статуса питомца не корректным status.
         """
         response_get = pet_client.get_pet_api(function_pet.id)
         assert_status_code(response_get.status_code, HTTPStatus.OK)
