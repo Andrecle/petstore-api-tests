@@ -1,0 +1,18 @@
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:28 Make POST request to https://petstore.swagger.io/v2/pet
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:38 Got response 200 OK from https://petstore.swagger.io/v2/pet
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:28 Make GET request to https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:38 Got response 200 OK from https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:28 Make GET request to https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:38 Got response 200 OK from https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m BASE_ASSERTIONS:base.py:18 Check that response status code equals to 200
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:28 Make PUT request to https://petstore.swagger.io/v2/pet
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:38 Got response 200 OK from https://petstore.swagger.io/v2/pet
+[32mINFO    [0m BASE_ASSERTIONS:base.py:18 Check that response status code equals to 200
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:28 Make GET request to https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:38 Got response 200 OK from https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m BASE_ASSERTIONS:base.py:18 Check that response status code equals to 200
+[32mINFO    [0m PET_ASSERTIONS:pet.py:9 Check pet data
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:28 Make GET request to https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:38 Got response 200 OK from https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:28 Make DELETE request to https://petstore.swagger.io/v2/pet/9223372000001086947
+[32mINFO    [0m HTTP_CLIENT:event_hooks.py:38 Got response 200 OK from https://petstore.swagger.io/v2/pet/9223372000001086947

@@ -1,0 +1,10 @@
+curl -X 'POST' \
+  'https://petstore.swagger.io/v2/user' \
+  -H 'host: petstore.swagger.io' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'content-length: 169' \
+  -H 'content-type: application/json' \
+  -d '{"id":0,"username":"hlopez","firstName":"Wanda","lastName":"Rodriguez","email":"jessicahuber@example.net","password":"s3i@Z4Yp^w","phone":"(836)694-7308","userStatus":0}'

@@ -1,0 +1,10 @@
+curl -X 'POST' \
+  'https://petstore.swagger.io/v2/pet' \
+  -H 'host: petstore.swagger.io' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'content-length: 163' \
+  -H 'content-type: application/json' \
+  -d '{"id":0,"category":{"id":0,"name":"Linda"},"name":"Michael","photoUrls":["https://placekittens.com/43/724"],"tags":[{"id":0,"name":"Kristi"}],"status":"available"}'

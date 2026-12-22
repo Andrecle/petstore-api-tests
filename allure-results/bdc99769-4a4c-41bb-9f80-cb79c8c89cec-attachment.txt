@@ -1,0 +1,10 @@
+curl -X 'POST' \
+  'https://petstore.swagger.io/v2/store/order' \
+  -H 'host: petstore.swagger.io' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'content-length: 99' \
+  -H 'content-type: application/json' \
+  -d '{"id":0,"petId":0,"quantity":0,"shipDate":"1970-02-14T22:47:26Z","status":"placed","complete":true}'

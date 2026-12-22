@@ -1,0 +1,10 @@
+curl -X 'POST' \
+  'https://petstore.swagger.io/v2/pet' \
+  -H 'host: petstore.swagger.io' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'content-length: 158' \
+  -H 'content-type: application/json' \
+  -d '{"id":0,"category":{"id":0,"name":"Deborah"},"name":"Penny","photoUrls":["https://picsum.photos/411/16"],"tags":[{"id":0,"name":"Gina"}],"status":"available"}'

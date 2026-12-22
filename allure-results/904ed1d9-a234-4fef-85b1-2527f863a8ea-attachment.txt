@@ -1,0 +1,7 @@
+curl -X 'GET' \
+  'https://petstore.swagger.io/v2/pet/9223372000001086947' \
+  -H 'host: petstore.swagger.io' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0'

@@ -1,0 +1,10 @@
+curl -X 'PUT' \
+  'https://petstore.swagger.io/v2/pet' \
+  -H 'host: petstore.swagger.io' \
+  -H 'accept: */*' \
+  -H 'accept-encoding: gzip, deflate' \
+  -H 'connection: keep-alive' \
+  -H 'user-agent: python-httpx/0.29.0' \
+  -H 'content-length: 197' \
+  -H 'content-type: application/json' \
+  -d '{"id":9223372000001086947,"category":{"id":1,"name":"Updated category"},"name":"Updated","photoUrls":["https://example.com/updated.jpg"],"tags":[{"id":1,"name":"Updated tag"}],"status":"available"}'
