@@ -78,30 +78,27 @@ class TestPet:
     @allure.tag(AllureTag.FUNCTIONAL,AllureTag.POSITIVE,AllureTag.CONTRACT,AllureTag.CREATE_ENTITY)
     @allure.story(AllureStory.CREATE_ENTITY)
     @allure.severity(Severity.NORMAL)
-    def test_create_pet_with_all_status(self,pet_client: PetClient):
+    @pytest.mark.parametrize(
+        "status",
+        [
+            PetStatus.AVAILABLE,
+            PetStatus.PENDING,
+            PetStatus.SOLD,
+        ],
+    )
+    def test_create_pet_with_all_status(self,pet_client: PetClient, status: PetStatus):
         """
         PET_003
         Проверка создания питомца со всеми тремя статусами available, pending, sold
         """
-        request_1 = PetCreateRequestSchema(status=PetStatus.AVAILABLE)
-        request_2 = PetCreateRequestSchema(status=PetStatus.PENDING)
-        request_3 = PetCreateRequestSchema(status=PetStatus.SOLD)
+        request= PetCreateRequestSchema(status=status)
+        response = pet_client.create_pet_api(request)
 
-        response_1 = pet_client.create_pet_api(request_1)
-        response_2 = pet_client.create_pet_api(request_2)
-        response_3 = pet_client.create_pet_api(request_3)
+        assert_status_code(response.status_code, HTTPStatus.OK)
 
-        assert_status_code(response_1.status_code, HTTPStatus.OK)
-        assert_status_code(response_2.status_code, HTTPStatus.OK)
-        assert_status_code(response_3.status_code, HTTPStatus.OK)
+        response_data = PetCreateResponseSchema.model_validate_json(response.text)
 
-        response_data_1 = PetCreateResponseSchema.model_validate_json(response_1.text)
-        response_data_2 = PetCreateResponseSchema.model_validate_json(response_2.text)
-        response_data_3 = PetCreateResponseSchema.model_validate_json(response_3.text)
-
-        assert_pet_data(response_data_1, request_1)
-        assert_pet_data(response_data_2, request_2)
-        assert_pet_data(response_data_3, request_3)
+        assert_pet_data(response_data, request)
 
 
     @pytest.mark.functional

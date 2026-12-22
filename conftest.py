@@ -13,6 +13,7 @@ from tools.allure.environment import create_allure_environment_file
 
 @pytest.fixture(scope='session', autouse=True)
 def save_allure_environment_file():
+    """Запуск для формирования файла отчета allure."""
     yield
     create_allure_environment_file()
 

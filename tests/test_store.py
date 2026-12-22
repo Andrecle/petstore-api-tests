@@ -46,30 +46,26 @@ class TestStore:
     @allure.tag(AllureTag.CONTRACT, AllureTag.FUNCTIONAL, AllureTag.POSITIVE,AllureTag.CREATE_ENTITY)
     @allure.story(AllureStory.CREATE_ENTITY)
     @allure.severity(Severity.NORMAL)
-    def test_create_order_check_all_status(self, store_client: StoreClient):
+    @pytest.mark.parametrize(
+        "status",
+        [
+            OrderStatus.PLACED,
+            OrderStatus.APPROVED,
+            OrderStatus.DELIVERED,
+        ],
+    )
+    def test_create_order_check_all_status(self, store_client: StoreClient, status: OrderStatus):
         """
         STORE_002
         Проверка создания заказа со всеми валидными статусами
         """
-        request_1 = StoreOrderRequestSchema(status=OrderStatus.PLACED)
-        request_2 = StoreOrderRequestSchema(status=OrderStatus.APPROVED)
-        request_3 = StoreOrderRequestSchema(status=OrderStatus.DELIVERED)
+        request = StoreOrderRequestSchema(status=status)
+        response = store_client.place_order_api(request)
 
-        response_1 = store_client.place_order_api(request_1)
-        response_2 = store_client.place_order_api(request_2)
-        response_3 = store_client.place_order_api(request_3)
+        assert_status_code(response.status_code, HTTPStatus.OK)
 
-        assert_status_code(response_1.status_code, HTTPStatus.OK)
-        assert_status_code(response_2.status_code, HTTPStatus.OK)
-        assert_status_code(response_3.status_code, HTTPStatus.OK)
-
-        response_data_1 = StoreOrderResponseSchema.model_validate_json(response_1.text)
-        response_data_2 = StoreOrderResponseSchema.model_validate_json(response_2.text)
-        response_data_3 = StoreOrderResponseSchema.model_validate_json(response_3.text)
-
-        assert_store_data(response_data_1, request_1)
-        assert_store_data(response_data_2, request_2)
-        assert_store_data(response_data_3, request_3)
+        response_data = StoreOrderResponseSchema.model_validate_json(response.text)
+        assert_store_data(response_data, request)
 
     @pytest.mark.functional
     @pytest.mark.negative
