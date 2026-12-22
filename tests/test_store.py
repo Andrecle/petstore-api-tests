@@ -237,6 +237,7 @@ class TestStore:
     @allure.title("Get store order with id=abc")
     @allure.tag(AllureTag.FUNCTIONAL, AllureTag.NEGATIVE, AllureTag.CONTRACT, AllureTag.GET_ENTITY)
     @allure.story(AllureStory.GET_ENTITY)
+    @allure.severity(Severity.NORMAL)
     def test_get_store_order_with_not_int_id(self,store_client: StoreClient,function_store: StoreOrderRequestSchema):
         """
         STORE-010
@@ -336,7 +337,7 @@ class TestStore:
     @allure.severity(Severity.BLOCKER)
     def test_get_inventory_with_empty_api_key(self, store_client: StoreClient):
         """
-        STORE-013
+        STORE-015
         Получение инвентаря с пустым api key.
         """
         response = store_client.get_inventory_api(key="")
