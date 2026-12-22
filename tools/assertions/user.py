@@ -14,7 +14,7 @@ def assert_create_user_response(response: UserCreateResponseSchema) -> None:
     assert response.type == "unknown", (
         f"Expected type 'unknown', got '{response.type}'"
     )
-
+#k
 @allure.step("Verify user data")
 def assert_user_data(actual: UserSchema, expected: UserCreateRequestSchema) -> None:
     logger.info("Check user data")
