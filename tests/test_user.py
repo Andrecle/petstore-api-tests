@@ -169,7 +169,7 @@ class TestUser:
     @allure.title("Create user with broken json")
     @allure.tag(AllureTag.FUNCTIONAL, AllureTag.CONTRACT, AllureTag.NEGATIVE, AllureTag.CREATE_ENTITY)
     @allure.story(AllureStory.CREATE_ENTITY)
-    @allure.severity(Severity.BLOCKER)
+    @allure.severity(Severity.CRITICAL)
     def test_create_user_with_invalid_json(self, user_client: UserClient):
         """
         USER_007
