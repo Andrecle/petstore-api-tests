@@ -1,20 +1,3 @@
-      - name: Create environment file
-        run: |
-          echo 'TEST_DATA.IMAGE_PNG_FILE="./testdata/files/image.png"' >> .env
-          echo 'HTTP_CLIENT.URL="https://petstore.swagger.io/v2"' >> .env
-          echo 'HTTP_CLIENT.TIMEOUT=100' >> .env
-          echo 'HTTP_CLIENT.API_KEY="special-key"' >> .env
-          
-          
-          - name: Upload Allure results
-            if: always()
-            uses: actions/upload-artifact@v4
-            with:
-              name: allure-results
-              path: allure-results/
-              if-no-files-found: warn
-          
-
 name: Petstore API Regression Tests
 
 on:
