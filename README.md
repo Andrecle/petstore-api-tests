@@ -11,7 +11,7 @@
 
 **Test cases and Documentation, BUGS:** https://docs.google.com/spreadsheets/d/1zmEkfyt2q7v2FlZzVuqWc4Q8cLzAhaMP0MPmdJDKioI/edit?usp=sharing
 
-**Allure отчет всех тестов, который были выполнены локально:** https://5.35.87.160/, username: allurevieawer pass: 12345q
+**Allure отчет всех тестов, которые были выполнены локально:** https://5.35.87.160/, username: allurevieawer pass: 12345q
 
 **Allure отчет CI/CD можно просмотреть в Github Actions, где запускается джоба с тестами марки Regression.**
 
