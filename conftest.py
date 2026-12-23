@@ -9,7 +9,14 @@ from clients.store.store_schema import StoreOrderRequestSchema
 from clients.pet.pet_client import PetClient, get_pet_client
 from clients.pet.pet_schema import PetCreateRequestSchema
 from tools.allure.environment import create_allure_environment_file
+from scripts.send_allure_results import send_allure_results
 
+
+def pytest_sessionfinish(session, exitstatus):
+    try:
+        send_allure_results()
+    except Exception as error:
+        print(f"\nНе удалось отправить Allure результаты: {error}")
 
 @pytest.fixture(scope='session', autouse=True)
 def save_allure_environment_file():

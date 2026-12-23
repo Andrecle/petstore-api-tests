@@ -1,1 +1,0 @@
-{"uuid": "5cf4f738-c021-4260-ac21-203875c0481a", "children": ["658ddb3c-8389-4123-bd2d-a00ebbbcbf78"], "befores": [{"name": "pet_client", "status": "passed", "start": 1797932469076, "stop": 1797932469226}], "afters": [{"name": "pet_client::<lambda>", "start": 1797932470428}], "start": 1797932469076, "stop": 1797932470428}
